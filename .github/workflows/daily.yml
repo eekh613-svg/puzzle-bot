@@ -41,7 +41,7 @@ jobs:
           SEED: ${{ github.run_id }}
           UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
           UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_ID: 1026868500306-75l74ugnv6doa4urkqitrd2261qfoau3.apps.googleusercontent.com
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
