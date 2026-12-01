@@ -17,6 +17,11 @@ if os.environ.get("DRY_RUN"):
     sys.exit(0)
 
 failed = False
+if os.environ.get("UPLOADPOST_API_KEY"):
+    try:
+        import upload_uploadpost; upload_uploadpost.upload(out, m)
+    except Exception:
+        traceback.print_exc(); failed = True
 if os.environ.get("YT_REFRESH_TOKEN"):
     try:
         import upload_youtube; upload_youtube.upload(out, m)
