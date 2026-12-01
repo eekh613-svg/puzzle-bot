@@ -6,3 +6,4 @@ soundfile
 google-api-python-client
 google-auth
 requests
+cryptography
