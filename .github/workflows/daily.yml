@@ -4,7 +4,12 @@ on:
   schedule:
     - cron: "17 16 * * *"   # 11:17 New York
     - cron: "43 23 * * *"   # 18:43 New York
-  workflow_dispatch: {}     # "Run workflow" button for a manual post
+  workflow_dispatch:        # "Run workflow" button for a manual post
+    inputs:
+      only:
+        description: "Post to only one platform (youtube / instagram), empty = both"
+        required: false
+        default: ""
 
 concurrency: { group: publish, cancel-in-progress: false }
 
@@ -46,6 +51,7 @@ jobs:
       - name: Render and publish
         env:
           SEED: ${{ github.run_id }}
+          ONLY: ${{ github.event.inputs.only }}
           UPLOADPOST_API_KEY: ${{ secrets.UPLOADPOST_API_KEY }}
           UPLOADPOST_USER: ${{ vars.UPLOADPOST_USER }}
           YT_CLIENT_ID: 1026868500306-75l74ugnv6doa4urkqitrd2261qfoau3.apps.googleusercontent.com

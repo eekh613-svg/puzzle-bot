@@ -17,17 +17,18 @@ if os.environ.get("DRY_RUN"):
     sys.exit(0)
 
 failed = False
+ONLY = os.environ.get("ONLY", "").strip()
 if os.environ.get("UPLOADPOST_API_KEY"):
     try:
         import upload_uploadpost; upload_uploadpost.upload(out, m)
     except Exception:
         traceback.print_exc(); failed = True
-if os.environ.get("YT_REFRESH_TOKEN"):
+if os.environ.get("YT_REFRESH_TOKEN") and ONLY in ("", "youtube"):
     try:
         import upload_youtube; upload_youtube.upload(out, m)
     except Exception:
         traceback.print_exc(); failed = True
-if os.environ.get("IG_ACCESS_TOKEN"):
+if os.environ.get("IG_ACCESS_TOKEN") and ONLY in ("", "instagram"):
     try:
         import upload_instagram; upload_instagram.upload(out, m)
     except Exception:
