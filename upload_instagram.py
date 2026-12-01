@@ -6,7 +6,7 @@ import base64, hashlib, os, time
 import requests
 from cryptography.fernet import Fernet
 
-API = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v21.0")
+API = os.environ.get("IG_API_BASE", "https://graph.facebook.com/v21.0")
 STATE = "state/ig_token.enc"
 
 
@@ -17,6 +17,8 @@ def _fernet():
 
 def _token():
     tok = os.environ["IG_ACCESS_TOKEN"]
+    if tok.startswith("EAA"):  # system-user token from the app dashboard: never expires, no refresh needed
+        return tok
     if os.path.exists(STATE):
         try:
             tok = _fernet().decrypt(open(STATE, "rb").read()).decode()
@@ -36,9 +38,11 @@ def _token():
 
 def upload(path, meta):
     token = _token()
-    me = requests.get(f"{API}/me", params=dict(fields="user_id,username", access_token=token), timeout=30)
-    me.raise_for_status()
-    uid = me.json()["user_id"]
+    uid = os.environ.get("IG_USER_ID")
+    if not uid:
+        me = requests.get(f"{API}/me", params=dict(fields="user_id", access_token=token), timeout=30)
+        me.raise_for_status()
+        uid = me.json()["user_id"]
 
     r = requests.post(f"{API}/{uid}/media", data=dict(
         media_type="REELS", upload_type="resumable", caption=meta["caption"],
@@ -61,5 +65,5 @@ def upload(path, meta):
 
     r = requests.post(f"{API}/{uid}/media_publish", data=dict(creation_id=cid, access_token=token), timeout=60)
     r.raise_for_status()
-    print("Instagram: published", r.json()["id"], "on @" + me.json().get("username", ""))
+    print("Instagram: published", r.json()["id"])
     return r.json()["id"]
