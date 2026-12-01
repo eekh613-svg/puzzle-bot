@@ -1,0 +1,8 @@
+skia-python
+numpy
+scipy
+kokoro-onnx
+soundfile
+google-api-python-client
+google-auth
+requests
