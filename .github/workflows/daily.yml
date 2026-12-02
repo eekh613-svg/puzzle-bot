@@ -1,9 +1,6 @@
 name: Daily puzzle video
 
 on:
-  schedule:
-    - cron: "46 15 * * *"   # 10:46 New York
-    - cron: "13 23 * * *"   # 18:13 New York
   workflow_dispatch:        # "Run workflow" button for a manual post
     inputs:
       only:
