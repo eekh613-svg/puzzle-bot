@@ -4,7 +4,7 @@ Usage: python freeze.py <seed> <out.mp4>
 import math, os, random, subprocess, sys, wave
 import numpy as np
 import skia
-from characters import random_traits, make_sprites
+from themes import make_world_sprites
 import sfx, tts
 
 W, H, FPS, SR = 1080, 1920, 60, 48000
@@ -13,24 +13,51 @@ TF = lambda n: skia.Typeface.MakeFromFile(os.path.join(HERE, "assets/fonts", n))
 ANTON = TF("Anton-Regular.ttf")
 SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 
-PAPER = skia.Color(246, 241, 232)
-INK = skia.Color(17, 17, 17)
-YEL = skia.Color(255, 214, 10)
-RED = skia.Color(232, 33, 43)
+# Visual styles: background, ink (header text), highlight bar, alert colour. One is picked per video.
+STYLES = [
+    dict(bg=(246, 241, 232), ink=(17, 17, 17), hi=(255, 214, 10), alert=(232, 33, 43)),
+    dict(bg=(222, 242, 232), ink=(14, 40, 30), hi=(255, 120, 150), alert=(225, 30, 60)),
+    dict(bg=(220, 234, 250), ink=(15, 25, 60), hi=(255, 200, 40), alert=(235, 40, 50)),
+    dict(bg=(252, 228, 222), ink=(40, 15, 20), hi=(70, 210, 200), alert=(220, 30, 50)),
+    dict(bg=(236, 230, 250), ink=(30, 20, 55), hi=(255, 150, 60), alert=(230, 35, 60)),
+    dict(bg=(18, 22, 40), ink=(250, 250, 250), hi=(255, 60, 120), alert=(255, 70, 70)),
+    dict(bg=(250, 238, 200), ink=(40, 25, 10), hi=(255, 255, 255), alert=(225, 45, 35)),
+]
+S = STYLES[0]
+col = lambda rgb, a=255: skia.Color(rgb[0], rgb[1], rgb[2], a)
+PAPER = col(S["bg"]); INK = col(S["ink"]); YEL = skia.Color(255, 214, 10); HI = col(S["hi"]); RED = col(S["alert"])
+
+
+def set_style(st):
+    global S, PAPER, INK, HI, RED
+    S = st; PAPER = col(st["bg"]); INK = col(st["ink"]); HI = col(st["hi"]); RED = col(st["alert"])
 GRID_TOP, GRID_BOT = 470, 1450
 
 HOOKS = [
-    ("Only one of them isn't moving.", "Find it in {n} seconds, and you have the eyes of a genius."),
-    ("One of these people is frozen.", "Most people can't find it in {n} seconds."),
+    ("Only one of these {noun} isn't moving.", "Find it in {n} seconds, and you have the eyes of a genius."),
+    ("One of these {noun} is frozen.", "Most people can't find it in {n} seconds."),
     ("Everyone here is moving, except one.", "Spot it in {n} seconds, and your brain is faster than most."),
+    ("Look closely.", "One of these {noun} is completely still. You have {n} seconds."),
+    ("Ninety percent of people miss this one.", "Find the frozen one in {n} seconds."),
+    ("This is a test for your eyes.", "One of them stopped moving. {n} seconds, go."),
+    ("Quick eye test.", "Can you find the one that isn't moving in {n} seconds?"),
+    ("Don't blink.", "One of these {noun} is frozen, and you only get {n} seconds."),
 ]
+HEADLINES = [("ONE OF THEM", "ISN'T MOVING"), ("FIND THE", "FROZEN ONE"), ("WHO'S NOT", "MOVING?"),
+             ("SPOT THE", "STILL ONE"), ("ONE IS", "FROZEN"), ("EYE TEST:", "WHO'S FROZEN?")]
+VOICES = ["af_heart", "af_bella", "am_michael", "am_fenrir", "bm_george", "bf_emma", "am_puck"]
 FAST = 0.55  # spacing of the final fast "3, 2, 1" before the reveal
 NUMW = {3: "three", 4: "four", 5: "five"}
 COMMENTS = [
     "Did you find it? Before I show you, comment yes or no.",
     "Time's up. Did you spot it? Comment yes or no before I reveal it.",
+    "Stop. Did you find it? Write yes or no in the comments.",
+    "Time's up! Be honest, did you get it? Comment below.",
+    "Did you see it? Tell me in the comments before the answer.",
 ]
-OUTROS = ["Did you get it? Follow for a harder one tomorrow.", "Got it? Follow, the next one is way harder."]
+OUTROS = ["Did you get it? Follow for a harder one tomorrow.", "Got it? Follow, the next one is way harder.",
+          "How fast did you find it? Comment your time.", "Follow if you got it. Tomorrow's one is harder.",
+          "Tag a friend who won't find it."]
 
 
 def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
@@ -56,9 +83,9 @@ def outlined(c, s, x, y, size, fill, stroke=INK, sw=None, align="center", scale=
 
 
 # ---------------- script + audio timeline ----------------
-def build_timeline(rng):
+def build_timeline(rng, noun="people"):
     countdown = rng.choice([3, 4, 5])
-    hook = [h.format(n=NUMW[countdown]) for h in rng.choice(HOOKS)]
+    hook = [h.format(n=NUMW[countdown], noun=noun) for h in rng.choice(HOOKS)]
     lines = []  # (start, text, audio, caption?)
     t = 0.35
     for ln in hook:
@@ -134,7 +161,7 @@ def mix_audio(path, lines, T0, N, C0, R, end):
 
 # ---------------- visuals ----------------
 class Grid:
-    def __init__(self, rng, cols, rows, amp):
+    def __init__(self, rng, cols, rows, amp, world="people"):
         self.cols, self.rows = cols, rows
         self.cell = min((W - 60) / cols, (GRID_BOT - GRID_TOP) / rows)
         self.ox = (W - self.cell * cols) / 2
@@ -143,10 +170,11 @@ class Grid:
         cands = [i for i in range(n) if 0 < i % cols < cols - 1 and 1 < i // cols < rows - 1]
         self.target = rng.choice(cands)
         size = int(self.cell * 2.4)
-        pool = [make_sprites(random_traits(rng), size) for _ in range(min(n, 60))]
+        pool = [make_world_sprites(world, rng, size) for _ in range(min(n, 60))]
+        modes = rng.choice([["bob", "sway", "nod"], ["bob"], ["sway"], ["nod", "bob"], ["dance"], ["jitter", "bob"]])
         self.ch = [dict(spr=rng.choice(pool), ph=rng.random() * 6.28, f=rng.uniform(1.4, 2.4),
                         amp=amp * rng.uniform(0.8, 1.25), rot=rng.uniform(2.5, 6),
-                        mode=rng.choice(["bob", "sway", "nod"]),
+                        mode=rng.choice(modes),
                         blinks=[rng.uniform(0, 40) for _ in range(14)]) for _ in range(n)]
 
     def pos(self, i):
@@ -160,6 +188,8 @@ class Grid:
             w = 6.283 * ch["f"] * g + ch["ph"]
             if ch["mode"] == "bob": dy = -abs(math.sin(w)) * ch["amp"] * s; sq = 1 + 0.05 * math.cos(2 * w)
             elif ch["mode"] == "sway": rot = math.sin(w) * ch["rot"] * 1.4; dy = -abs(math.sin(w)) * ch["amp"] * s * 0.4
+            elif ch["mode"] == "dance": rot = math.sin(w) * ch["rot"] * 1.8; dy = -abs(math.sin(2 * w)) * ch["amp"] * s * 0.7; sq = 1 + 0.06 * math.cos(4 * w)
+            elif ch["mode"] == "jitter": rot = math.sin(w * 3.1) * ch["rot"] * 0.5; dy = math.sin(w * 2.7) * ch["amp"] * s * 0.35
             else: rot = math.sin(w * 1.3) * ch["rot"] * 0.6; dy = math.sin(w * 2) * ch["amp"] * s * 0.5
             closed = any(0 <= g - b < 0.11 for b in ch["blinks"])
         c.save()
@@ -178,7 +208,7 @@ class Grid:
         for i in range(len(self.ch)):
             if i != self.target: self.draw_one(c, i, g, False)
         if rev > 0:
-            c.drawRect(skia.Rect.MakeLTRB(-W, -H, 2 * W, 2 * H), skia.Paint(Color=skia.Color(246, 241, 232, int(200 * z))))
+            c.drawRect(skia.Rect.MakeLTRB(-W, -H, 2 * W, 2 * H), skia.Paint(Color=col(S["bg"], int(200 * z))))
         self.draw_one(c, self.target, g, True)
         if rev > 0.5:
             k = back_out((rev - 0.5) / 0.35)
@@ -205,15 +235,18 @@ def paper(c):
     c.drawRect(skia.Rect.MakeWH(W, H), p)
 
 
+HEAD = HEADLINES[0]
+
+
 def header(c, g):
     k = back_out(g / 0.35); s = 1 + 0.25 * (1 - k); a = clamp(g / 0.1)
     c.save(); c.translate(W / 2, 300); c.scale(s, s); c.translate(-W / 2, -300)
     f = skia.Font(ANTON, 132)
-    t1, t2 = "ONE OF THEM", "ISN'T MOVING"
+    t1, t2 = HEAD
     outlined(c, t1, W / 2, 250, 132, INK, sw=0, alpha=a)
     w2 = f.measureText(t2)
     c.save(); c.rotate(-2, W / 2, 330)
-    hp = skia.Paint(Color=YEL); hp.setAlphaf(a)
+    hp = skia.Paint(Color=HI); hp.setAlphaf(a)
     c.drawRect(skia.Rect.MakeXYWH(W / 2 - w2 / 2 - 26, 278, w2 + 52, 140), hp)
     c.restore()
     outlined(c, t2, W / 2, 395, 132, INK, sw=0, alpha=a)
@@ -245,17 +278,23 @@ def draw_caption(c, caps, g):
 
 def draw_number(c, n, g_in, red):
     k = back_out(g_in / 0.22)
-    outlined(c, str(n), W / 2, 1700, 230, RED if red else INK, stroke=skia.ColorWHITE, sw=18, scale=1.35 - 0.35 * k)
+    outlined(c, str(n), W / 2, 1700, 230, RED if red else INK, stroke=PAPER if S["bg"][0] < 100 else skia.ColorWHITE, sw=18, scale=1.35 - 0.35 * k)
 
 
 def main():
     seed = int(sys.argv[1]); out = sys.argv[2]
     rng = random.Random(seed)
-    level = rng.choice([(7, 9, 0.07), (8, 10, 0.06), (8, 11, 0.055)])
-    grid = Grid(rng, *level)
-    lines, T0, N, C0, R, end = build_timeline(rng)
+    global HEAD
+    world = rng.choice(["people", "animals", "fruits", "monsters", "robots"])
+    set_style(rng.choice(STYLES))
+    HEAD = rng.choice(HEADLINES)
+    tts.VOICE = rng.choice(VOICES)
+    level = rng.choice([(5, 6, 0.08), (6, 7, 0.075), (7, 9, 0.07), (8, 10, 0.06), (8, 11, 0.055), (9, 12, 0.05)])
+    grid = Grid(rng, *level, world=world)
+    lines, T0, N, C0, R, end = build_timeline(rng, noun=world)
+    print("variant:", world, S["bg"], HEAD, tts.VOICE, level[:2])
     caps = captions_from(lines)
-    import json; json.dump({"countdown": N}, open(out + ".json", "w"))
+    import json; json.dump({"countdown": N, "world": world}, open(out + ".json", "w"))
     wav = out + ".wav"
     mix_audio(wav, lines, T0, N, C0, R, end)
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
