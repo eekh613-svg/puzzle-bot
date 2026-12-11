@@ -1,0 +1,71 @@
+{
+ "id": "present_bias",
+ "title": "Why future you always gets stuck with the work \ud83e\udde0",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "You keep leaving your problems to future you.",
+   "red": [
+    "future"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "Tonight, you stay up late. Future you can deal with being tired.",
+   "word": "LATER",
+   "pose": "sit",
+   "prop": "couch"
+  },
+  {
+   "type": "stage",
+   "say": "And future you is always exhausted.",
+   "word": "FUTURE YOU",
+   "pose": "slump",
+   "prop": "bed",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "Brain scans suggest people think about their future selves a bit like strangers.",
+   "red": [
+    "strangers."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "So it's easy to make them pay for what you want now.",
+   "red": [
+    "now."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called present bias. Now always feels more important than later.",
+   "red": [
+    "present",
+    "bias."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So do one small favor for future you today. They'll thank you.",
+   "word": "HELP FUTURE YOU",
+   "pose": "reach",
+   "ghost": true,
+   "source": "Hershfield et al., 2009"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about habits.",
+   "red": [
+    "habits."
+   ]
+  }
+ ]
+}

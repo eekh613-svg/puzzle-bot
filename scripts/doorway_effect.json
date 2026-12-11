@@ -1,0 +1,74 @@
+{
+ "id": "doorway_effect",
+ "title": "Why you forget things when you walk into a room \ud83e\udde0",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "You walked into the room, and forgot why.",
+   "red": [
+    "forgot"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You get up to grab something.",
+   "word": "ON A MISSION",
+   "pose": "walk",
+   "prop": "door",
+   "px": 840
+  },
+  {
+   "type": "stage",
+   "say": "You walk through the door, and it's gone.",
+   "word": "GONE",
+   "pose": "slump",
+   "prop": "door",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "This isn't you getting old. Researchers found that walking through a doorway actually makes you forget more.",
+   "red": [
+    "doorway"
+   ]
+  },
+  {
+   "type": "crowd",
+   "say": "People were more likely to forget what they were carrying after passing through a door than after walking the same distance in one room.",
+   "word": "SAME DISTANCE",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "one door makes the difference",
+   "source": "Radvansky et al., 2011"
+  },
+  {
+   "type": "text",
+   "say": "Your brain treats a doorway like the end of a scene. It files the old moment away.",
+   "red": [
+    "end",
+    "scene."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So if you forget, walk back through the door. It often comes right back.",
+   "word": "GO BACK",
+   "pose": "reach",
+   "prop": "door",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "Follow if this happens to you every day.",
+   "red": [
+    "every"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "id": "choice_overload",
+ "title": "Why more choices make you choose nothing \ud83e\udde0",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "More options can make you do nothing at all.",
+   "red": [
+    "nothing"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You open a menu with a hundred options.",
+   "word": "TOO MANY",
+   "pose": "stand",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "stage",
+   "say": "And somehow, you can't decide.",
+   "word": "STUCK",
+   "pose": "slump",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "crowd",
+   "say": "In a famous study, a grocery store set up a tasting table with twenty four flavors of jam.",
+   "word": "24 FLAVORS",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "lots of people stopped"
+  },
+  {
+   "type": "number",
+   "say": "But only three percent of those shoppers bought a jar.",
+   "value": "3%",
+   "unit": "BOUGHT",
+   "word": "24 JAMS",
+   "red": true,
+   "fill": 0.03
+  },
+  {
+   "type": "number",
+   "say": "When the table had just six flavors, thirty percent bought.",
+   "value": "30%",
+   "unit": "BOUGHT",
+   "word": "6 JAMS",
+   "red": false,
+   "fill": 0.3,
+   "source": "Iyengar & Lepper, 2000"
+  },
+  {
+   "type": "text",
+   "say": "It's called choice overload. Too many options and your brain freezes.",
+   "red": [
+    "choice",
+    "overload.",
+    "freezes."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So cut your options down to three, and just pick one.",
+   "word": "PICK ONE",
+   "pose": "reach",
+   "prop": "start",
+   "px": 640
+  },
+  {
+   "type": "text",
+   "say": "Follow if this explains your Netflix nights.",
+   "red": [
+    "Netflix"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "multitasking",
+ "title": "Multitasking is making you worse at everything \ud83e\udde0",
+ "voice": "bm_george",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "You're not good at multitasking. Nobody is.",
+   "red": [
+    "Nobody"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "Music on. Phone buzzing. Three tabs open.",
+   "word": "MULTITASKING",
+   "pose": "stand",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "Stanford researchers compared heavy multitaskers with light ones.",
+   "red": [
+    "heavy"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "The heavy multitaskers were actually worse at ignoring distractions and switching between tasks.",
+   "red": [
+    "worse"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "Every switch costs your brain a little time and focus.",
+   "red": [
+    "switch"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So do one thing at a time. Finish it. Then move on.",
+   "word": "ONE THING",
+   "pose": "walk",
+   "prop": "desk",
+   "px": 740,
+   "source": "Ophir, Nass & Wagner, 2009"
+  },
+  {
+   "type": "text",
+   "say": "Follow, then close a few tabs.",
+   "red": [
+    "tabs."
+   ]
+  }
+ ]
+}

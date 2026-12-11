@@ -1,0 +1,66 @@
+{
+ "id": "five_to_one",
+ "title": "The ratio that keeps relationships alive \ud83e\udde0",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "One bad moment can cancel out a good one. Or five.",
+   "red": [
+    "five."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You argue with someone you love.",
+   "word": "THE FIGHT",
+   "pose": "stand",
+   "ghost": true,
+   "gpose": "stand"
+  },
+  {
+   "type": "text",
+   "say": "Psychologist John Gottman studied couples for decades.",
+   "red": [
+    "decades."
+   ]
+  },
+  {
+   "type": "number",
+   "say": "In stable relationships, there were about five positive moments for every negative one.",
+   "value": "5:1",
+   "unit": "POSITIVE : NEGATIVE",
+   "word": "STABLE COUPLES",
+   "red": false,
+   "fill": 0.83,
+   "source": "Gottman, 1994"
+  },
+  {
+   "type": "text",
+   "say": "Bad moments hit harder than good ones. So you need more good to balance them.",
+   "red": [
+    "harder"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So for every argument, add five small kind things. A smile. A thank you. A hug.",
+   "word": "5 FOR 1",
+   "pose": "cheer",
+   "ghost": true,
+   "gpose": "cheer"
+  },
+  {
+   "type": "text",
+   "say": "Follow, and send this to someone you love.",
+   "red": [
+    "love."
+   ]
+  }
+ ]
+}

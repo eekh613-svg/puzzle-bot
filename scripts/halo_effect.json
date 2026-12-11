@@ -1,0 +1,66 @@
+{
+ "id": "halo_effect",
+ "title": "Why one good trait changes how people see you \ud83e\udde0",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "One good thing about you changes everything people think.",
+   "red": [
+    "everything"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "Someone walks in looking confident and well dressed.",
+   "word": "FIRST IMPRESSION",
+   "pose": "walk",
+   "prop": "door",
+   "px": 840
+  },
+  {
+   "type": "text",
+   "say": "Instantly, people assume they're also smart, kind, and capable.",
+   "red": [
+    "smart,",
+    "kind,",
+    "capable."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "Over a century ago, a psychologist noticed officers rated soldiers who looked good as better at everything else too.",
+   "red": [
+    "everything"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the halo effect. One bright trait lights up the whole picture.",
+   "red": [
+    "halo",
+    "effect.",
+    "whole"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So take care of how you show up. First impressions spread.",
+   "word": "SHOW UP",
+   "pose": "cheer",
+   "source": "Thorndike, 1920"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about first impressions.",
+   "red": [
+    "first"
+   ]
+  }
+ ]
+}

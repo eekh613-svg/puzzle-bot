@@ -1,0 +1,69 @@
+{
+ "id": "habit_time",
+ "title": "How long it really takes to build a habit \ud83e\udde0",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Twenty one days to build a habit? That's a myth.",
+   "red": [
+    "myth."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You try a new habit for three weeks, and it still feels hard.",
+   "word": "DAY 21",
+   "pose": "slump",
+   "prop": "calendar",
+   "px": 760,
+   "label": "21"
+  },
+  {
+   "type": "text",
+   "say": "Researchers followed people building new daily habits, like drinking water or going for a walk.",
+   "red": [
+    "daily",
+    "habits,"
+   ]
+  },
+  {
+   "type": "number",
+   "say": "On average, it took about sixty six days for the habit to become automatic.",
+   "value": 66,
+   "unit": "DAYS",
+   "word": "REALITY",
+   "red": true,
+   "fill": 0.66,
+   "source": "Lally et al., 2010"
+  },
+  {
+   "type": "text",
+   "say": "And missing one day didn't ruin it.",
+   "red": [
+    "didn't"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So if it still feels hard, you're not failing. You're in the middle.",
+   "word": "KEEP GOING",
+   "pose": "walk",
+   "prop": "stairs",
+   "px": 700
+  },
+  {
+   "type": "text",
+   "say": "Follow if you're on day one.",
+   "red": [
+    "day",
+    "one."
+   ]
+  }
+ ]
+}

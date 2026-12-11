@@ -1,0 +1,78 @@
+{
+ "id": "peak_end_rule",
+ "title": "Your brain only remembers two moments \ud83e\udde0",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Your brain only remembers two moments of everything.",
+   "red": [
+    "two"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "Think about your last vacation.",
+   "word": "VACATION",
+   "pose": "stand",
+   "prop": "bed",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "You don't remember every hour. You remember the best moment, and how it ended.",
+   "red": [
+    "best",
+    "ended."
+   ]
+  },
+  {
+   "type": "crowd",
+   "say": "In a study, people held their hand in cold water. One trial was short. The other lasted longer, but ended slightly warmer.",
+   "word": "COLD WATER",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "short vs long"
+  },
+  {
+   "type": "text",
+   "say": "Most people chose to repeat the longer one. Because it ended better.",
+   "red": [
+    "longer",
+    "ended",
+    "better."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the peak end rule. Your memory is a highlight reel, not a recording.",
+   "red": [
+    "peak",
+    "end",
+    "rule.",
+    "highlight"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So end every day, every date, every project, on a high note.",
+   "word": "END STRONG",
+   "pose": "cheer",
+   "prop": "start",
+   "px": 640,
+   "source": "Kahneman et al., 1993"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about your memory.",
+   "red": [
+    "memory."
+   ]
+  }
+ ]
+}

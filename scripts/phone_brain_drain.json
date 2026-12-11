@@ -1,0 +1,75 @@
+{
+ "id": "phone_brain_drain",
+ "title": "Your phone makes you dumber, even when it's off \ud83e\udde0",
+ "voice": "bm_george",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Your phone drains your brain, even when it's off.",
+   "red": [
+    "off."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You put your phone face down on the desk to focus.",
+   "word": "FOCUS MODE",
+   "pose": "stand",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "crowd",
+   "say": "Researchers tested hundreds of students on memory and attention.",
+   "word": "THE TEST",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "phone in different places"
+  },
+  {
+   "type": "text",
+   "say": "Some left their phone on the desk. Some in a pocket. Some in another room.",
+   "red": [
+    "another",
+    "room."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "The students whose phones were in another room did best. Even silent phones nearby lowered scores.",
+   "red": [
+    "another",
+    "room",
+    "lowered"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "Part of your brain is always working not to check it.",
+   "red": [
+    "always"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So when you really need to focus, put the phone in another room.",
+   "word": "ANOTHER ROOM",
+   "pose": "walk",
+   "prop": "door",
+   "px": 840,
+   "source": "Ward et al., 2017"
+  },
+  {
+   "type": "text",
+   "say": "Follow, then put your phone away.",
+   "red": [
+    "away."
+   ]
+  }
+ ]
+}

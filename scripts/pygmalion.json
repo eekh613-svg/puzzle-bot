@@ -1,0 +1,66 @@
+{
+ "id": "pygmalion",
+ "title": "How other people's beliefs change your results \ud83e\udde0",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "What others expect from you can change what you become.",
+   "red": [
+    "expect"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "text",
+   "say": "In a famous study, teachers were told some students were about to bloom.",
+   "red": [
+    "bloom."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "The students were actually chosen at random.",
+   "red": [
+    "random."
+   ]
+  },
+  {
+   "type": "crowd",
+   "say": "By the end of the year, many of those students had improved more than their classmates.",
+   "word": "THE CHOSEN ONES",
+   "red_n": 5,
+   "red_at": 1.0,
+   "sub": "picked at random",
+   "source": "Rosenthal & Jacobson, 1968"
+  },
+  {
+   "type": "text",
+   "say": "It's called the Pygmalion effect. When someone believes in you, they treat you differently, and you rise to it.",
+   "red": [
+    "Pygmalion",
+    "effect.",
+    "rise"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So expect great things from the people around you. And find people who expect them from you.",
+   "word": "BELIEVE",
+   "pose": "cheer",
+   "ghost": true,
+   "gpose": "cheer"
+  },
+  {
+   "type": "text",
+   "say": "Follow, and tag someone who believes in you.",
+   "red": [
+    "believes"
+   ]
+  }
+ ]
+}

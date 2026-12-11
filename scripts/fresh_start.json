@@ -1,0 +1,76 @@
+{
+ "id": "fresh_start",
+ "title": "Why Mondays feel like a new beginning \ud83e\udde0",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "There's a reason you always start on Monday.",
+   "red": [
+    "Monday."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "I'll start on Monday.",
+   "word": "MONDAY",
+   "pose": "stand",
+   "prop": "calendar",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "Researchers looked at gym visits and found they jump at the start of a new week, a new month, and after birthdays.",
+   "red": [
+    "new",
+    "week,",
+    "month,"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "These dates feel like a clean page. The old you belongs to the past.",
+   "red": [
+    "clean",
+    "page."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the fresh start effect.",
+   "red": [
+    "fresh",
+    "start",
+    "effect."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "But here's the trick. You don't have to wait for Monday. Any moment can be a new start.",
+   "word": "START NOW",
+   "pose": "walk",
+   "prop": "start",
+   "px": 640,
+   "source": "Dai, Milkman & Riis, 2014"
+  },
+  {
+   "type": "stage",
+   "say": "So pick today. Call it day one.",
+   "word": "DAY ONE",
+   "pose": "cheer"
+  },
+  {
+   "type": "text",
+   "say": "Follow if today is your day one.",
+   "red": [
+    "day",
+    "one."
+   ]
+  }
+ ]
+}

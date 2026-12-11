@@ -1,0 +1,77 @@
+{
+ "id": "endowment_effect",
+ "title": "Why your stuff feels more valuable than it is \ud83e\udde0",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "The moment you own something, it's worth more to you.",
+   "red": [
+    "own"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You try to sell your old phone, and nobody wants to pay your price.",
+   "word": "MY PRICE",
+   "pose": "reach",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "In a classic study, some students got a coffee mug. Others didn't.",
+   "red": [
+    "coffee",
+    "mug."
+   ]
+  },
+  {
+   "type": "number",
+   "say": "Owners wouldn't sell for less than about seven dollars.",
+   "value": "$7",
+   "unit": "TO SELL",
+   "word": "OWNERS",
+   "red": true,
+   "fill": 0.7
+  },
+  {
+   "type": "number",
+   "say": "Buyers would only pay about three.",
+   "value": "$3",
+   "unit": "TO BUY",
+   "word": "BUYERS",
+   "red": false,
+   "fill": 0.3,
+   "source": "Kahneman, Knetsch & Thaler, 1990"
+  },
+  {
+   "type": "text",
+   "say": "It's called the endowment effect. Owning something makes losing it feel painful.",
+   "red": [
+    "endowment",
+    "effect.",
+    "painful."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So before you keep something, ask: would I buy this today?",
+   "word": "WOULD I BUY IT",
+   "pose": "stand",
+   "prop": "desk"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about money.",
+   "red": [
+    "money."
+   ]
+  }
+ ]
+}

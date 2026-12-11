@@ -79,3 +79,13 @@ def drone(d):
     air = lp(rng.standard_normal(len(t)), 900) * 0.15
     s = (s + air) * (0.75 + 0.25 * np.sin(2 * np.pi * 0.25 * t))
     return lp(s, 1200) * 0.12
+
+
+def hit():
+    """Punchy cinematic hit that is audible on phone speakers (not just sub-bass)."""
+    t = _t(1.2)
+    f = 160 * np.exp(-t * 9) + 55
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5)
+    snap = bp(rng.standard_normal(len(t)), 800, 5000) * np.exp(-t * 45) * 0.8
+    tail = lp(rng.standard_normal(len(t)), 1800) * np.exp(-t * 7) * 0.35
+    return np.tanh((body + snap + tail) * 1.8) * 0.85

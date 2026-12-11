@@ -1,0 +1,76 @@
+{
+ "id": "bystander_effect",
+ "title": "Why nobody helps when everyone is watching \ud83e\udde0",
+ "voice": "bm_george",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "If you ever need help, don't count on a crowd.",
+   "red": [
+    "crowd."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "Someone falls on a busy street.",
+   "word": "EMERGENCY",
+   "pose": "slump",
+   "fx": 540
+  },
+  {
+   "type": "crowd",
+   "say": "Everyone sees it. And everyone waits for someone else to act.",
+   "word": "EVERYONE WAITS",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "someone else will help"
+  },
+  {
+   "type": "number",
+   "say": "In a classic experiment, people who thought they were alone helped eighty five percent of the time.",
+   "value": "85%",
+   "unit": "HELPED",
+   "word": "ALONE",
+   "red": false,
+   "fill": 0.85
+  },
+  {
+   "type": "number",
+   "say": "When they thought four others were there, only thirty one percent helped.",
+   "value": "31%",
+   "unit": "HELPED",
+   "word": "IN A GROUP",
+   "red": true,
+   "fill": 0.31,
+   "source": "Darley & Latan\u00e9, 1968"
+  },
+  {
+   "type": "text",
+   "say": "It's called the bystander effect. The more people watching, the less each one feels responsible.",
+   "red": [
+    "bystander",
+    "effect.",
+    "responsible."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So if you need help, point at one person, and ask them directly.",
+   "word": "PICK ONE PERSON",
+   "pose": "reach",
+   "ghost": true
+  },
+  {
+   "type": "text",
+   "say": "Follow. Share this with someone who needs to know it.",
+   "red": [
+    "Share"
+   ]
+  }
+ ]
+}

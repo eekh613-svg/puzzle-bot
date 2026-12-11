@@ -1,0 +1,69 @@
+{
+ "id": "pratfall_effect",
+ "title": "Why mistakes make people like you more \ud83e\udde0",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Your mistakes might make people like you more.",
+   "red": [
+    "more."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You try to look perfect all the time.",
+   "word": "PERFECT",
+   "pose": "stand"
+  },
+  {
+   "type": "text",
+   "say": "In a classic experiment, people listened to a brilliant contestant answer quiz questions.",
+   "red": [
+    "brilliant"
+   ]
+  },
+  {
+   "type": "stage",
+   "say": "Then, at the end, he spilled coffee all over himself.",
+   "word": "OOPS",
+   "pose": "slump",
+   "prop": "desk"
+  },
+  {
+   "type": "text",
+   "say": "And people liked him even more after the mistake.",
+   "red": [
+    "more"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the pratfall effect. When someone competent slips up, they feel human.",
+   "red": [
+    "pratfall",
+    "effect.",
+    "human."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So stop hiding every flaw. Being real is what connects people.",
+   "word": "BE HUMAN",
+   "pose": "cheer",
+   "source": "Aronson, Willerman & Floyd, 1966"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about people.",
+   "red": [
+    "people."
+   ]
+  }
+ ]
+}

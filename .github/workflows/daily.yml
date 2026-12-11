@@ -63,7 +63,7 @@ jobs:
         run: |
           echo "$(date -u +%F' '%H:%M) run ${{ github.run_id }}" >> posts.log
           git config user.name "puzzle-bot" && git config user.email "bot@users.noreply.github.com"
-          git add posts.log && git commit -qm "log post" && git push -q
+          git add posts.log used_scripts.txt 2>/dev/null; git add posts.log && git commit -qm "log post" && git push -q
 
       - name: Keep a copy of the video (7 days)
         if: always()

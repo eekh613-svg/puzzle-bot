@@ -1,0 +1,72 @@
+{
+ "id": "ben_franklin",
+ "title": "Ask someone for a favor to make them like you \ud83e\udde0",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Want someone to like you? Ask them for a favor.",
+   "red": [
+    "favor."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "text",
+   "say": "Benjamin Franklin had a rival who didn't like him.",
+   "red": [
+    "rival"
+   ]
+  },
+  {
+   "type": "stage",
+   "say": "So he asked to borrow a rare book from him.",
+   "word": "A FAVOR",
+   "pose": "reach",
+   "prop": "desk"
+  },
+  {
+   "type": "text",
+   "say": "After that, the man became friendlier, and they stayed friends for life.",
+   "red": [
+    "friends"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "Later, experiments found people liked someone more after doing them a favor.",
+   "red": [
+    "more"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the Ben Franklin effect. Your brain thinks, I helped them, so I must like them.",
+   "red": [
+    "Ben",
+    "Franklin",
+    "effect.",
+    "like"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So don't be afraid to ask. A small favor can build a real connection.",
+   "word": "JUST ASK",
+   "pose": "walk",
+   "ghost": true,
+   "source": "Jecker & Landy, 1969"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about people.",
+   "red": [
+    "people."
+   ]
+  }
+ ]
+}

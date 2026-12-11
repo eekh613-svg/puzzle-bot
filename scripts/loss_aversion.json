@@ -1,0 +1,72 @@
+{
+ "id": "loss_aversion",
+ "title": "Why losing hurts twice as much as winning \ud83e\udde0",
+ "voice": "bm_george",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Losing ten dollars hurts more than finding ten feels good.",
+   "red": [
+    "hurts"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You find money on the street. Nice.",
+   "word": "FOUND IT",
+   "pose": "cheer"
+  },
+  {
+   "type": "stage",
+   "say": "You lose the same amount. And it ruins your day.",
+   "word": "LOST IT",
+   "pose": "slump"
+  },
+  {
+   "type": "number",
+   "say": "Research suggests losses feel about twice as strong as equal gains.",
+   "value": "2X",
+   "unit": "STRONGER",
+   "word": "LOSSES",
+   "red": true,
+   "fill": 0.66,
+   "source": "Kahneman & Tversky, 1979"
+  },
+  {
+   "type": "text",
+   "say": "It's called loss aversion. Your brain fights harder to avoid losing than to win.",
+   "red": [
+    "loss",
+    "aversion.",
+    "losing"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "text",
+   "say": "That's why you stay in things that aren't working. Leaving feels like losing.",
+   "red": [
+    "losing."
+   ]
+  },
+  {
+   "type": "stage",
+   "say": "So ask yourself: am I staying because it's good, or because leaving feels like a loss?",
+   "word": "GOOD OR SCARED",
+   "pose": "walk",
+   "prop": "door",
+   "px": 840
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about decisions.",
+   "red": [
+    "decisions."
+   ]
+  }
+ ]
+}

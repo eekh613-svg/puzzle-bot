@@ -1,0 +1,78 @@
+{
+ "id": "mere_exposure",
+ "title": "Why you like things more the more you see them \ud83e\udde0",
+ "voice": "am_puck",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "You like things just because you've seen them before.",
+   "red": [
+    "seen"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "A song you hated starts growing on you.",
+   "word": "GROWING ON YOU",
+   "pose": "stand",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "Psychologists showed people strange words and shapes, some once, some many times.",
+   "red": [
+    "many",
+    "times."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "People rated the ones they saw more often as more likable. Even though nothing else changed.",
+   "red": [
+    "more",
+    "likable."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the mere exposure effect. Familiar feels safe, and safe feels good.",
+   "red": [
+    "mere",
+    "exposure",
+    "effect.",
+    "safe"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "crowd",
+   "say": "That's why brands repeat the same ad again and again.",
+   "word": "AGAIN AND AGAIN",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "familiar = trusted",
+   "source": "Zajonc, 1968"
+  },
+  {
+   "type": "stage",
+   "say": "So if you want people to trust you, just keep showing up.",
+   "word": "KEEP SHOWING UP",
+   "pose": "walk",
+   "prop": "door",
+   "px": 840
+  },
+  {
+   "type": "text",
+   "say": "Follow, and keep showing up.",
+   "red": [
+    "showing",
+    "up."
+   ]
+  }
+ ]
+}

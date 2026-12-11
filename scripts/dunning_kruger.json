@@ -1,0 +1,76 @@
+{
+ "id": "dunning_kruger",
+ "title": "Why the least skilled feel the most confident \ud83e\udde0",
+ "voice": "bm_george",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "The people who know the least feel the most sure.",
+   "red": [
+    "least",
+    "most"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "Someone is completely sure they're right.",
+   "word": "100% SURE",
+   "pose": "cheer"
+  },
+  {
+   "type": "crowd",
+   "say": "Researchers tested students on logic and grammar, then asked how well they thought they did.",
+   "word": "THE TEST",
+   "red_n": 0,
+   "red_at": 1.2,
+   "sub": "how did you do?"
+  },
+  {
+   "type": "number",
+   "say": "The lowest scorers actually scored around the twelfth percentile.",
+   "value": 12,
+   "unit": "PERCENTILE",
+   "word": "REAL SCORE",
+   "red": true,
+   "fill": 0.12
+  },
+  {
+   "type": "number",
+   "say": "But they guessed they were around the sixty second.",
+   "value": 62,
+   "unit": "PERCENTILE",
+   "word": "THEIR GUESS",
+   "red": false,
+   "fill": 0.62,
+   "source": "Kruger & Dunning, 1999"
+  },
+  {
+   "type": "text",
+   "say": "It's called the Dunning Kruger effect. The skills you need to be good are the same skills you need to know you're bad.",
+   "red": [
+    "Dunning",
+    "Kruger",
+    "effect."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So if you feel totally sure, ask yourself what you might be missing.",
+   "word": "WHAT AM I MISSING",
+   "pose": "reach",
+   "prop": "desk"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology about thinking.",
+   "red": [
+    "thinking."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "ikea_effect",
+ "title": "Why you love the things you build yourself \ud83e\udde0",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "You overvalue anything you built yourself.",
+   "red": [
+    "yourself."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You spend three hours building a wobbly shelf.",
+   "word": "BUILT IT",
+   "pose": "reach",
+   "prop": "desk"
+  },
+  {
+   "type": "stage",
+   "say": "And somehow, it's your favorite piece of furniture.",
+   "word": "PROUD",
+   "pose": "cheer",
+   "prop": "desk"
+  },
+  {
+   "type": "text",
+   "say": "In experiments, people who assembled simple furniture or folded origami valued it far more than people who didn't.",
+   "red": [
+    "far",
+    "more"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "They valued their own clumsy creations almost as much as ones made by experts.",
+   "red": [
+    "experts."
+   ]
+  },
+  {
+   "type": "text",
+   "say": "It's called the IKEA effect. Effort creates love.",
+   "red": [
+    "IKEA",
+    "effect.",
+    "love."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So if you want to care about something, build it with your own hands.",
+   "word": "BUILD IT",
+   "pose": "walk",
+   "prop": "stairs",
+   "px": 700,
+   "source": "Norton, Mochon & Ariely, 2012"
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology you can use.",
+   "red": [
+    "use."
+   ]
+  }
+ ]
+}

@@ -27,9 +27,11 @@ jobs:
         run: |
           now=$(date -u +%s)
           next=""
-          for d in 0 1; do
+          for d in 0 1 2; do
             for s in $SLOTS; do
               t=$(date -u -d "$(date -u -d "+$d day" +%F) $s" +%s)
+              dow=$(TZ=America/New_York date -d @$t +%u); hr=$(TZ=America/New_York date -d @$t +%H)
+              if [ "$dow" = 6 ] || { [ "$dow" = 5 ] && [ "$hr" -ge 12 ]; }; then continue; fi   # Shabbat: no posts
               if [ "$t" -gt "$now" ] && { [ -z "$next" ] || [ "$t" -lt "$next" ]; }; then next=$t; fi
             done
           done

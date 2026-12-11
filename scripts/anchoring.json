@@ -1,0 +1,77 @@
+{
+ "id": "anchoring",
+ "title": "A random number can change your decision \ud83e\udde0",
+ "voice": "am_fenrir",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "A random number can control your decisions.",
+   "red": [
+    "random"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You see a jacket marked down from five hundred to two hundred.",
+   "word": "SALE",
+   "pose": "reach",
+   "prop": "phone",
+   "px": 760
+  },
+  {
+   "type": "text",
+   "say": "In a famous study, people spun a wheel that landed on ten or sixty five. Then they guessed how many African countries were in the UN.",
+   "red": [
+    "ten",
+    "sixty",
+    "five."
+   ]
+  },
+  {
+   "type": "number",
+   "say": "People who got ten guessed about twenty five percent.",
+   "value": "25%",
+   "unit": "THEIR GUESS",
+   "word": "AFTER 10",
+   "red": false,
+   "fill": 0.25
+  },
+  {
+   "type": "number",
+   "say": "People who got sixty five guessed about forty five percent.",
+   "value": "45%",
+   "unit": "THEIR GUESS",
+   "word": "AFTER 65",
+   "red": true,
+   "fill": 0.45,
+   "source": "Tversky & Kahneman, 1974"
+  },
+  {
+   "type": "text",
+   "say": "It's called anchoring. The first number you see quietly pulls every decision after it.",
+   "red": [
+    "anchoring.",
+    "first"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So before you decide, ask: what number got into my head first?",
+   "word": "WHAT'S MY ANCHOR",
+   "pose": "stand",
+   "prop": "desk"
+  },
+  {
+   "type": "text",
+   "say": "Follow before your next big purchase.",
+   "red": [
+    "purchase."
+   ]
+  }
+ ]
+}

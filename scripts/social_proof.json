@@ -1,0 +1,76 @@
+{
+ "id": "social_proof",
+ "title": "Why you copy what everyone else does \ud83e\udde0",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "You do what you see others doing. Even when you don't notice.",
+   "red": [
+    "others"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "You see a long line at a restaurant, and suddenly you want to eat there.",
+   "word": "THE LINE",
+   "pose": "walk",
+   "prop": "door",
+   "px": 840
+  },
+  {
+   "type": "text",
+   "say": "A hotel tested two cards asking guests to reuse their towels.",
+   "red": [
+    "towels."
+   ]
+  },
+  {
+   "type": "number",
+   "say": "The card about saving the environment got about thirty five percent.",
+   "value": "35%",
+   "unit": "REUSED",
+   "word": "SAVE THE PLANET",
+   "red": false,
+   "fill": 0.35
+  },
+  {
+   "type": "number",
+   "say": "The card saying most guests reuse their towels got about forty four percent.",
+   "value": "44%",
+   "unit": "REUSED",
+   "word": "MOST GUESTS DO",
+   "red": true,
+   "fill": 0.44,
+   "source": "Goldstein, Cialdini & Griskevicius, 2008"
+  },
+  {
+   "type": "text",
+   "say": "It's called social proof. When you're unsure, you follow the crowd.",
+   "red": [
+    "social",
+    "proof.",
+    "crowd."
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So choose who you spend time with. You'll become what they do.",
+   "word": "CHOOSE YOUR CROWD",
+   "pose": "stand",
+   "ghost": true
+  },
+  {
+   "type": "text",
+   "say": "Follow, and surround yourself with better habits.",
+   "red": [
+    "better"
+   ]
+  }
+ ]
+}

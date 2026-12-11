@@ -1,0 +1,104 @@
+{
+ "id": "planning_fallacy",
+ "title": "Why you never finish on time \ud83e\udde0",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "scenes": [
+  {
+   "type": "intro",
+   "say": "Here's why you're always late, even when you plan.",
+   "red": [
+    "late"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "text",
+   "say": "You always think you'll finish on time. And you almost never do.",
+   "red": [
+    "never"
+   ]
+  },
+  {
+   "type": "stage",
+   "say": "You sit down with a plan.",
+   "word": "PLAN",
+   "pose": "stand",
+   "prop": "desk"
+  },
+  {
+   "type": "stage",
+   "say": "Then the deadline gets closer.",
+   "word": "DEADLINE",
+   "pose": "stand",
+   "prop": "clock",
+   "px": 760
+  },
+  {
+   "type": "stage",
+   "say": "And suddenly, you're out of time.",
+   "word": "TOO LATE",
+   "pose": "slump",
+   "prop": "clock",
+   "px": 760
+  },
+  {
+   "type": "crowd",
+   "say": "Psychologists asked students how long their final thesis would take.",
+   "word": "STUDENTS",
+   "sub": "how long will it take?"
+  },
+  {
+   "type": "number",
+   "say": "On average, they guessed about thirty four days.",
+   "value": 34,
+   "unit": "DAYS",
+   "word": "THEIR GUESS",
+   "fill": 0.62
+  },
+  {
+   "type": "number",
+   "say": "It actually took them fifty five.",
+   "value": 55,
+   "unit": "DAYS",
+   "word": "REALITY",
+   "red": true,
+   "source": "Buehler, Griffin & Ross, 1994"
+  },
+  {
+   "type": "crowd",
+   "say": "Even their worst case guess was still too optimistic.",
+   "word": "WORST CASE?",
+   "sub": "still too optimistic",
+   "red_n": 20,
+   "red_at": 1.6
+  },
+  {
+   "type": "text",
+   "say": "It's called the planning fallacy. Your brain plans for the perfect day, not the real one.",
+   "red": [
+    "planning",
+    "fallacy.",
+    "real"
+   ],
+   "voice": "af_heart",
+   "reverb": true
+  },
+  {
+   "type": "stage",
+   "say": "So next time you make a plan, double it.",
+   "word": "DOUBLE IT",
+   "pose": "cheer",
+   "prop": "start",
+   "px": 540
+  },
+  {
+   "type": "text",
+   "say": "Follow for more psychology that explains your life.",
+   "red": [
+    "psychology"
+   ]
+  }
+ ]
+}
