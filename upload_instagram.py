@@ -36,34 +36,43 @@ def _token():
     return tok
 
 
+def _attempt(path, meta, token, uid):
+    r = requests.post(f"{API}/{uid}/media", data=dict(
+        media_type="REELS", upload_type="resumable", caption=meta["caption"],
+        share_to_feed="true", access_token=token), timeout=60)
+    if not r.ok: raise RuntimeError(f"create container {r.status_code}: {r.text[:500]}")
+    cid, uri = r.json()["id"], r.json()["uri"]
+    data = open(path, "rb").read()
+    r = requests.post(uri, data=data, timeout=600, headers={
+        "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(len(data)),
+        "Content-Type": "application/octet-stream"})
+    if not r.ok: raise RuntimeError(f"upload {r.status_code}: {r.text[:500]}")
+    for _ in range(60):
+        st = requests.get(f"{API}/{cid}", params=dict(fields="status_code,status", access_token=token), timeout=30).json()
+        if st.get("status_code") == "FINISHED": break
+        if st.get("status_code") == "ERROR": raise RuntimeError(f"processing failed: {st}")
+        time.sleep(10)
+    else:
+        raise TimeoutError("Instagram processing timed out")
+    r = requests.post(f"{API}/{uid}/media_publish", data=dict(creation_id=cid, access_token=token), timeout=60)
+    if not r.ok: raise RuntimeError(f"publish {r.status_code}: {r.text[:500]}")
+    return r.json()["id"]
+
+
 def upload(path, meta):
     token = _token()
     uid = os.environ.get("IG_USER_ID")
     if not uid:
         me = requests.get(f"{API}/me", params=dict(fields="user_id", access_token=token), timeout=30)
-        me.raise_for_status()
-        uid = me.json()["user_id"]
-
-    r = requests.post(f"{API}/{uid}/media", data=dict(
-        media_type="REELS", upload_type="resumable", caption=meta["caption"],
-        share_to_feed="true", access_token=token), timeout=60)
-    r.raise_for_status()
-    cid, uri = r.json()["id"], r.json()["uri"]
-
-    with open(path, "rb") as f:
-        r = requests.post(uri, data=f, timeout=600, headers={
-            "Authorization": f"OAuth {token}", "offset": "0", "file_size": str(os.path.getsize(path))})
-    r.raise_for_status()
-
-    for _ in range(60):
-        st = requests.get(f"{API}/{cid}", params=dict(fields="status_code,status", access_token=token), timeout=30).json()
-        if st.get("status_code") == "FINISHED": break
-        if st.get("status_code") == "ERROR": raise RuntimeError(f"Instagram processing failed: {st}")
-        time.sleep(10)
-    else:
-        raise TimeoutError("Instagram processing timed out")
-
-    r = requests.post(f"{API}/{uid}/media_publish", data=dict(creation_id=cid, access_token=token), timeout=60)
-    r.raise_for_status()
-    print("Instagram: published", r.json()["id"])
-    return r.json()["id"]
+        me.raise_for_status(); uid = me.json()["user_id"]
+    last = None
+    for attempt in range(4):
+        try:
+            mid = _attempt(path, meta, token, uid)
+            print("Instagram: published", mid)
+            return mid
+        except Exception as e:
+            last = e
+            print(f"Instagram attempt {attempt + 1} failed: {e}")
+            time.sleep(20 * (attempt + 1))
+    raise last
