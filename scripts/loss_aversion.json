@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "city",
    "say": "Losing ten dollars hurts more than finding ten feels good.",
    "red": [
     "hurts"
@@ -14,59 +15,37 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You find money on the street. Nice.",
-   "word": "FOUND IT",
-   "pose": "cheer"
-  },
-  {
-   "type": "stage",
-   "say": "You lose the same amount. And it ruins your day.",
-   "word": "LOST IT",
-   "pose": "slump"
-  },
-  {
-   "type": "number",
-   "say": "Research suggests losses feel about twice as strong as equal gains.",
-   "value": "2X",
-   "unit": "STRONGER",
-   "word": "LOSSES",
-   "red": true,
-   "fill": 0.66,
+   "type": "scale",
+   "say": "Losses feel about twice as strong as equal gains.",
+   "left": "WIN $10",
+   "right": "LOSE $10",
+   "tilt": 16,
+   "word": "2X HEAVIER",
    "source": "Kahneman & Tversky, 1979"
   },
   {
    "type": "text",
-   "say": "It's called loss aversion. Your brain fights harder to avoid losing than to win.",
+   "say": "It's called loss aversion. Your brain fights harder not to lose than to win.",
    "red": [
     "loss",
     "aversion.",
-    "losing"
+    "lose"
    ],
    "voice": "af_heart",
    "reverb": true
   },
   {
-   "type": "text",
+   "type": "hourglass",
    "say": "That's why you stay in things that aren't working. Leaving feels like losing.",
-   "red": [
-    "losing."
-   ]
+   "word": "STAYING"
   },
   {
    "type": "stage",
-   "say": "So ask yourself: am I staying because it's good, or because leaving feels like a loss?",
+   "say": "Ask yourself: am I staying because it's good, or because leaving feels like a loss?",
    "word": "GOOD OR SCARED",
    "pose": "walk",
    "prop": "door",
    "px": 840
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology about decisions.",
-   "red": [
-    "decisions."
-   ]
   }
  ]
 }

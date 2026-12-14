@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "cubes",
    "say": "Here's why you're always late, even when you plan.",
    "red": [
     "late"
@@ -14,65 +15,32 @@
    "reverb": true
   },
   {
-   "type": "text",
-   "say": "You always think you'll finish on time. And you almost never do.",
+   "type": "hourglass",
+   "say": "You make a plan. You give yourself plenty of time.",
+   "word": "PLENTY OF TIME"
+  },
+  {
+   "type": "slam",
+   "say": "And somehow, you still run out.",
    "red": [
-    "never"
+    "out."
    ]
   },
   {
-   "type": "stage",
-   "say": "You sit down with a plan.",
-   "word": "PLAN",
-   "pose": "stand",
-   "prop": "desk"
-  },
-  {
-   "type": "stage",
-   "say": "Then the deadline gets closer.",
-   "word": "DEADLINE",
-   "pose": "stand",
-   "prop": "clock",
-   "px": 760
-  },
-  {
-   "type": "stage",
-   "say": "And suddenly, you're out of time.",
-   "word": "TOO LATE",
-   "pose": "slump",
-   "prop": "clock",
-   "px": 760
-  },
-  {
-   "type": "crowd",
-   "say": "Psychologists asked students how long their final thesis would take.",
-   "word": "STUDENTS",
-   "sub": "how long will it take?"
-  },
-  {
-   "type": "number",
-   "say": "On average, they guessed about thirty four days.",
-   "value": 34,
-   "unit": "DAYS",
-   "word": "THEIR GUESS",
-   "fill": 0.62
-  },
-  {
-   "type": "number",
-   "say": "It actually took them fifty five.",
-   "value": 55,
-   "unit": "DAYS",
-   "word": "REALITY",
-   "red": true,
+   "type": "split",
+   "say": "Students were asked how long their thesis would take. They guessed about thirty four days. It took fifty five.",
+   "word": "THESIS",
+   "left": {
+    "title": "THEIR GUESS",
+    "value": "34",
+    "note": "days"
+   },
+   "right": {
+    "title": "REALITY",
+    "value": "55",
+    "note": "days"
+   },
    "source": "Buehler, Griffin & Ross, 1994"
-  },
-  {
-   "type": "crowd",
-   "say": "Even their worst case guess was still too optimistic.",
-   "word": "WORST CASE?",
-   "sub": "still too optimistic",
-   "red_n": 20,
-   "red_at": 1.6
   },
   {
    "type": "text",
@@ -86,19 +54,9 @@
    "reverb": true
   },
   {
-   "type": "stage",
+   "type": "particles",
    "say": "So next time you make a plan, double it.",
-   "word": "DOUBLE IT",
-   "pose": "cheer",
-   "prop": "start",
-   "px": 540
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology that explains your life.",
-   "red": [
-    "psychology"
-   ]
+   "form": "X2"
   }
  ]
 }

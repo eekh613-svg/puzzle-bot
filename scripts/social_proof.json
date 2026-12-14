@@ -6,7 +6,8 @@
  "scenes": [
   {
    "type": "intro",
-   "say": "You do what you see others doing. Even when you don't notice.",
+   "intro": "ring",
+   "say": "You do what you see others doing.",
    "red": [
     "others"
    ],
@@ -14,37 +15,27 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You see a long line at a restaurant, and suddenly you want to eat there.",
-   "word": "THE LINE",
-   "pose": "walk",
-   "prop": "door",
-   "px": 840
+   "type": "network",
+   "say": "When one person starts, everyone around them follows.",
+   "word": "IT SPREADS"
   },
   {
-   "type": "text",
-   "say": "A hotel tested two cards asking guests to reuse their towels.",
-   "red": [
-    "towels."
-   ]
-  },
-  {
-   "type": "number",
-   "say": "The card about saving the environment got about thirty five percent.",
-   "value": "35%",
-   "unit": "REUSED",
-   "word": "SAVE THE PLANET",
-   "red": false,
-   "fill": 0.35
-  },
-  {
-   "type": "number",
-   "say": "The card saying most guests reuse their towels got about forty four percent.",
-   "value": "44%",
-   "unit": "REUSED",
-   "word": "MOST GUESTS DO",
-   "red": true,
-   "fill": 0.44,
+   "type": "bars",
+   "say": "A hotel card about the environment got thirty five percent of guests to reuse towels. A card saying most guests do it? Forty four.",
+   "word": "TOWELS REUSED",
+   "bars": [
+    [
+     "save the planet",
+     35,
+     "35%"
+    ],
+    [
+     "most guests do",
+     44,
+     "44%"
+    ]
+   ],
+   "hi": 1,
    "source": "Goldstein, Cialdini & Griskevicius, 2008"
   },
   {
@@ -64,13 +55,6 @@
    "word": "CHOOSE YOUR CROWD",
    "pose": "stand",
    "ghost": true
-  },
-  {
-   "type": "text",
-   "say": "Follow, and surround yourself with better habits.",
-   "red": [
-    "better"
-   ]
   }
  ]
 }

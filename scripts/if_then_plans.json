@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "cubes",
    "say": "Motivation isn't what makes you show up.",
    "red": [
     "isn't"
@@ -15,71 +16,68 @@
   },
   {
    "type": "stage",
-   "say": "You promise yourself you'll start working out.",
-   "word": "MOTIVATED",
-   "pose": "cheer",
-   "prop": "start",
-   "px": 640
-  },
-  {
-   "type": "stage",
-   "say": "A week later, you're back on the couch.",
+   "say": "You promise yourself you'll start working out. A week later, you're back on the couch.",
    "word": "THE COUCH",
    "pose": "sit",
    "prop": "couch"
   },
   {
-   "type": "crowd",
-   "say": "Researchers split people who wanted to exercise into groups.",
-   "word": "THE STUDY",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "same goal, different plan"
-  },
-  {
-   "type": "number",
-   "say": "In the groups without a plan, only about a third exercised.",
-   "value": "~35%",
-   "unit": "EXERCISED",
-   "word": "NO PLAN",
-   "red": false,
-   "fill": 0.35
-  },
-  {
-   "type": "number",
-   "say": "The group that wrote down exactly when and where they'd do it? Ninety one percent.",
-   "value": "91%",
-   "unit": "EXERCISED",
-   "word": "A PLAN",
-   "red": true,
-   "fill": 0.91,
+   "type": "bars",
+   "say": "Without a plan, only about a third exercised. People who wrote down exactly when and where? Ninety one percent.",
+   "word": "WHO SHOWED UP",
+   "bars": [
+    [
+     "no plan",
+     35,
+     "~35%"
+    ],
+    [
+     "a plan",
+     91,
+     "91%"
+    ]
+   ],
+   "hi": 1,
    "source": "Milne, Orbell & Sheeran, 2002"
   },
   {
+   "type": "slam",
+   "say": "If it's seven a.m., then I put on my shoes.",
+   "red": [
+    "If",
+    "then"
+   ]
+  },
+  {
    "type": "text",
-   "say": "It's called an implementation intention. If it's seven a.m., then I put on my shoes.",
+   "say": "It's called an implementation intention. Decide when and where, before you need motivation.",
    "red": [
     "implementation",
     "intention.",
-    "then"
+    "when",
+    "where,"
    ],
    "voice": "af_heart",
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So don't wait to feel like it. Decide when and where.",
-   "word": "WHEN + WHERE",
-   "pose": "walk",
-   "prop": "door",
-   "px": 840
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology that actually works.",
-   "red": [
-    "works."
-   ]
+   "type": "timeline",
+   "say": "Pick the moment, the place, and the first tiny step.",
+   "events": [
+    [
+     "the time",
+     "7:00"
+    ],
+    [
+     "the place",
+     "GYM"
+    ],
+    [
+     "first step",
+     "SHOES"
+    ]
+   ],
+   "word": "THE PLAN"
   }
  ]
 }

@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "ring",
    "say": "Even winning the lottery won't keep you happy.",
    "red": [
     "happy."
@@ -14,62 +15,69 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You imagine that one big win changes everything.",
+   "type": "wheel",
+   "say": "You imagine one big win changes everything.",
    "word": "THE BIG WIN",
-   "pose": "cheer",
-   "prop": "start",
-   "px": 640
+   "values": [
+    "WIN",
+    "$",
+    "WIN",
+    "$",
+    "WIN",
+    "$",
+    "WIN",
+    "$"
+   ],
+   "land": 0
   },
   {
-   "type": "text",
-   "say": "Researchers compared lottery winners with ordinary people a while after they won.",
-   "red": [
-    "lottery",
-    "winners"
-   ]
-  },
-  {
-   "type": "text",
-   "say": "The winners weren't much happier. And they enjoyed everyday pleasures less.",
-   "red": [
-    "much",
-    "less."
-   ]
-  },
-  {
-   "type": "crowd",
-   "say": "Within months, most people go back to the same level of happiness they had before.",
-   "word": "BACK TO NORMAL",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "the new becomes normal",
+   "type": "curve",
+   "say": "Lottery winners get a spike of joy. Then they drift back to where they were before.",
+   "word": "HAPPINESS",
+   "points": [
+    0.4,
+    0.42,
+    0.95,
+    0.7,
+    0.5,
+    0.43,
+    0.42
+   ],
+   "marks": [
+    [
+     0.32,
+     "the win"
+    ],
+    [
+     0.9,
+     "back to normal"
+    ]
+   ],
+   "xlabel": "time",
+   "ylabel": "happiness",
    "source": "Brickman, Coates & Janoff-Bulman, 1978"
   },
   {
    "type": "text",
-   "say": "It's called hedonic adaptation. Your brain gets used to anything, good or bad.",
+   "say": "It's called hedonic adaptation. Your brain gets used to anything.",
    "red": [
     "hedonic",
     "adaptation.",
-    "anything,"
+    "anything."
    ],
    "voice": "af_heart",
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So chase growth, not just things. Small wins every day beat one big moment.",
+   "type": "stairs",
+   "say": "So chase small wins every day. They keep lifting you.",
    "word": "SMALL WINS",
-   "pose": "walk",
-   "prop": "stairs",
-   "px": 700
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology that changes how you think.",
-   "red": [
-    "think."
+   "steps": [
+    "TODAY",
+    "+1",
+    "+1",
+    "+1",
+    "+1"
    ]
   }
  ]

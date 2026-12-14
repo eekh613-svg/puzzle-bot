@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "tunnel",
    "say": "A random number can control your decisions.",
    "red": [
     "random"
@@ -14,44 +15,28 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You see a jacket marked down from five hundred to two hundred.",
-   "word": "SALE",
-   "pose": "reach",
-   "prop": "phone",
-   "px": 760
+   "type": "wheel",
+   "say": "People spun a wheel that landed on ten or sixty five. Then they guessed how many African countries were in the UN.",
+   "word": "SPIN",
+   "land": 1
   },
   {
-   "type": "text",
-   "say": "In a famous study, people spun a wheel that landed on ten or sixty five. Then they guessed how many African countries were in the UN.",
-   "red": [
-    "ten",
-    "sixty",
-    "five."
-   ]
-  },
-  {
-   "type": "number",
-   "say": "People who got ten guessed about twenty five percent.",
-   "value": "25%",
-   "unit": "THEIR GUESS",
-   "word": "AFTER 10",
-   "red": false,
-   "fill": 0.25
-  },
-  {
-   "type": "number",
-   "say": "People who got sixty five guessed about forty five percent.",
-   "value": "45%",
-   "unit": "THEIR GUESS",
-   "word": "AFTER 65",
-   "red": true,
-   "fill": 0.45,
+   "type": "split",
+   "say": "Those who got ten guessed about twenty five percent. Those who got sixty five guessed about forty five.",
+   "word": "THEIR GUESS",
+   "left": {
+    "title": "AFTER 10",
+    "value": "25%"
+   },
+   "right": {
+    "title": "AFTER 65",
+    "value": "45%"
+   },
    "source": "Tversky & Kahneman, 1974"
   },
   {
    "type": "text",
-   "say": "It's called anchoring. The first number you see quietly pulls every decision after it.",
+   "say": "It's called anchoring. The first number you see pulls every decision after it.",
    "red": [
     "anchoring.",
     "first"
@@ -60,17 +45,10 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So before you decide, ask: what number got into my head first?",
-   "word": "WHAT'S MY ANCHOR",
-   "pose": "stand",
-   "prop": "desk"
-  },
-  {
-   "type": "text",
-   "say": "Follow before your next big purchase.",
+   "type": "slam",
+   "say": "Before you buy, ask what number got into your head first.",
    "red": [
-    "purchase."
+    "first."
    ]
   }
  ]

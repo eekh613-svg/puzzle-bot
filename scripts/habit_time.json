@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "ring",
    "say": "Twenty one days to build a habit? That's a myth.",
    "red": [
     "myth."
@@ -14,56 +15,37 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You try a new habit for three weeks, and it still feels hard.",
-   "word": "DAY 21",
-   "pose": "slump",
-   "prop": "calendar",
-   "px": 760,
-   "label": "21"
-  },
-  {
-   "type": "text",
-   "say": "Researchers followed people building new daily habits, like drinking water or going for a walk.",
-   "red": [
-    "daily",
-    "habits,"
-   ]
-  },
-  {
-   "type": "number",
-   "say": "On average, it took about sixty six days for the habit to become automatic.",
-   "value": 66,
-   "unit": "DAYS",
-   "word": "REALITY",
-   "red": true,
-   "fill": 0.66,
+   "type": "stairs",
+   "say": "People building new daily habits took about sixty six days on average before it became automatic.",
+   "word": "66 DAYS",
+   "steps": [
+    "DAY 1",
+    "DAY 21",
+    "DAY 40",
+    "DAY 55",
+    "DAY 66"
+   ],
    "source": "Lally et al., 2010"
   },
   {
+   "type": "dominoes",
+   "say": "And missing one day didn't ruin it. The chain keeps going.",
+   "word": "KEEP GOING",
+   "all_fall": true
+  },
+  {
    "type": "text",
-   "say": "And missing one day didn't ruin it.",
+   "say": "If it still feels hard, you're not failing. You're in the middle.",
    "red": [
-    "didn't"
+    "middle."
    ],
    "voice": "af_heart",
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So if it still feels hard, you're not failing. You're in the middle.",
-   "word": "KEEP GOING",
-   "pose": "walk",
-   "prop": "stairs",
-   "px": 700
-  },
-  {
-   "type": "text",
-   "say": "Follow if you're on day one.",
-   "red": [
-    "day",
-    "one."
-   ]
+   "type": "particles",
+   "say": "Keep going.",
+   "form": "DAY 22"
   }
  ]
 }

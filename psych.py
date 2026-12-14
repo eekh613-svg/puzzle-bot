@@ -6,6 +6,7 @@ import numpy as np
 import skia
 import sfx, tts
 import intro3d
+import scenes2
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -393,7 +394,7 @@ def scene_number(c, sc, l, g):
 
 
 def scene_intro(c, sc, l, g):
-    intro3d.shot(c, l, g)
+    scenes2.INTROS[sc.get("intro", "ring")](c, l, g)
     cur = None
     for wd, ts in sc["_wt"]:
         if l >= ts - sc["_start"]: cur = (wd, ts)
@@ -513,6 +514,8 @@ def mix(path, script, end):
 
 def main():
     script = json.load(open(sys.argv[1])); out = sys.argv[2]
+    scenes2.P = sys.modules[__name__]
+    SCENES.update(scenes2.SCENES)
     script["_seed"] = int(os.environ.get("SEED", "0") or 0)
     print("theme:", apply_theme(script["_seed"]))
     end = build(script)

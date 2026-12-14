@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "city",
    "say": "You overvalue anything you built yourself.",
    "red": [
     "yourself."
@@ -15,32 +16,19 @@
   },
   {
    "type": "stage",
-   "say": "You spend three hours building a wobbly shelf.",
+   "say": "You spend three hours building a wobbly shelf, and it becomes your favorite thing.",
    "word": "BUILT IT",
    "pose": "reach",
    "prop": "desk"
   },
   {
-   "type": "stage",
-   "say": "And somehow, it's your favorite piece of furniture.",
-   "word": "PROUD",
-   "pose": "cheer",
-   "prop": "desk"
-  },
-  {
-   "type": "text",
-   "say": "In experiments, people who assembled simple furniture or folded origami valued it far more than people who didn't.",
-   "red": [
-    "far",
-    "more"
-   ]
-  },
-  {
-   "type": "text",
-   "say": "They valued their own clumsy creations almost as much as ones made by experts.",
-   "red": [
-    "experts."
-   ]
+   "type": "scale",
+   "say": "People valued their own clumsy creations almost as much as ones made by experts.",
+   "left": "EXPERT",
+   "right": "MINE",
+   "tilt": 6,
+   "word": "ALMOST EQUAL",
+   "source": "Norton, Mochon & Ariely, 2012"
   },
   {
    "type": "text",
@@ -54,19 +42,15 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So if you want to care about something, build it with your own hands.",
+   "type": "stairs",
+   "say": "So build the things you want to care about.",
    "word": "BUILD IT",
-   "pose": "walk",
-   "prop": "stairs",
-   "px": 700,
-   "source": "Norton, Mochon & Ariely, 2012"
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology you can use.",
-   "red": [
-    "use."
+   "steps": [
+    "IDEA",
+    "TRY",
+    "FIX",
+    "BUILD",
+    "LOVE"
    ]
   }
  ]

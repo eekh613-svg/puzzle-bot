@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "cubes",
    "say": "One good thing about you changes everything people think.",
    "red": [
     "everything"
@@ -14,27 +15,18 @@
    "reverb": true
   },
   {
-   "type": "stage",
+   "type": "eye",
    "say": "Someone walks in looking confident and well dressed.",
-   "word": "FIRST IMPRESSION",
-   "pose": "walk",
-   "prop": "door",
-   "px": 840
+   "word": "FIRST LOOK",
+   "title_at": "bottom"
   },
   {
-   "type": "text",
-   "say": "Instantly, people assume they're also smart, kind, and capable.",
+   "type": "slam",
+   "say": "Instantly they seem smart, kind, and capable.",
    "red": [
     "smart,",
     "kind,",
     "capable."
-   ]
-  },
-  {
-   "type": "text",
-   "say": "Over a century ago, a psychologist noticed officers rated soldiers who looked good as better at everything else too.",
-   "red": [
-    "everything"
    ]
   },
   {
@@ -49,18 +41,10 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So take care of how you show up. First impressions spread.",
-   "word": "SHOW UP",
-   "pose": "cheer",
+   "type": "particles",
+   "say": "So take care of how you show up.",
+   "form": "SHOW UP",
    "source": "Thorndike, 1920"
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology about first impressions.",
-   "red": [
-    "first"
-   ]
   }
  ]
 }

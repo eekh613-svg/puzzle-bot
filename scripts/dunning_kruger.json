@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "city",
    "say": "The people who know the least feel the most sure.",
    "red": [
     "least",
@@ -15,62 +16,59 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "Someone is completely sure they're right.",
-   "word": "100% SURE",
-   "pose": "cheer"
+   "type": "curve",
+   "say": "Confidence shoots up when you know a little. Then it crashes when you learn more.",
+   "word": "CONFIDENCE",
+   "points": [
+    0.1,
+    0.95,
+    0.35,
+    0.25,
+    0.5,
+    0.75
+   ],
+   "marks": [
+    [
+     0.2,
+     "I know it all"
+    ],
+    [
+     0.6,
+     "oh no"
+    ]
+   ],
+   "xlabel": "knowledge",
+   "ylabel": "confidence"
   },
   {
-   "type": "crowd",
-   "say": "Researchers tested students on logic and grammar, then asked how well they thought they did.",
+   "type": "split",
+   "say": "The lowest scorers on a logic test were around the twelfth percentile, but guessed the sixty second.",
    "word": "THE TEST",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "how did you do?"
-  },
-  {
-   "type": "number",
-   "say": "The lowest scorers actually scored around the twelfth percentile.",
-   "value": 12,
-   "unit": "PERCENTILE",
-   "word": "REAL SCORE",
-   "red": true,
-   "fill": 0.12
-  },
-  {
-   "type": "number",
-   "say": "But they guessed they were around the sixty second.",
-   "value": 62,
-   "unit": "PERCENTILE",
-   "word": "THEIR GUESS",
-   "red": false,
-   "fill": 0.62,
+   "left": {
+    "title": "REAL SCORE",
+    "value": "12th"
+   },
+   "right": {
+    "title": "THEIR GUESS",
+    "value": "62nd"
+   },
    "source": "Kruger & Dunning, 1999"
   },
   {
    "type": "text",
-   "say": "It's called the Dunning Kruger effect. The skills you need to be good are the same skills you need to know you're bad.",
+   "say": "It's called the Dunning Kruger effect.",
    "red": [
     "Dunning",
-    "Kruger",
-    "effect."
+    "Kruger"
    ],
    "voice": "af_heart",
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So if you feel totally sure, ask yourself what you might be missing.",
+   "type": "maze",
+   "say": "So if you feel totally sure, ask what you might be missing.",
    "word": "WHAT AM I MISSING",
-   "pose": "reach",
-   "prop": "desk"
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology about thinking.",
-   "red": [
-    "thinking."
-   ]
+   "seed": 7
   }
  ]
 }

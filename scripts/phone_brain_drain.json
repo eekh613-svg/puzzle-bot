@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "tunnel",
    "say": "Your phone drains your brain, even when it's off.",
    "red": [
     "off."
@@ -14,37 +15,33 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You put your phone face down on the desk to focus.",
-   "word": "FOCUS MODE",
-   "pose": "stand",
-   "prop": "phone",
-   "px": 760
+   "type": "phone",
+   "say": "You flip your phone face down to focus. But part of you is still with it.",
+   "word": "FOCUS?"
   },
   {
-   "type": "crowd",
-   "say": "Researchers tested hundreds of students on memory and attention.",
-   "word": "THE TEST",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "phone in different places"
-  },
-  {
-   "type": "text",
-   "say": "Some left their phone on the desk. Some in a pocket. Some in another room.",
-   "red": [
-    "another",
-    "room."
-   ]
-  },
-  {
-   "type": "text",
-   "say": "The students whose phones were in another room did best. Even silent phones nearby lowered scores.",
-   "red": [
-    "another",
-    "room",
-    "lowered"
-   ]
+   "type": "bars",
+   "say": "Students who left their phone in another room did best on memory tests. Phones on the desk did worst.",
+   "word": "TEST SCORES",
+   "bars": [
+    [
+     "on desk",
+     4,
+     ""
+    ],
+    [
+     "in pocket",
+     5,
+     ""
+    ],
+    [
+     "other room",
+     7,
+     ""
+    ]
+   ],
+   "hi": 2,
+   "source": "Ward et al., 2017"
   },
   {
    "type": "text",
@@ -57,19 +54,11 @@
   },
   {
    "type": "stage",
-   "say": "So when you really need to focus, put the phone in another room.",
+   "say": "So when you really need to focus, put it in another room.",
    "word": "ANOTHER ROOM",
    "pose": "walk",
    "prop": "door",
-   "px": 840,
-   "source": "Ward et al., 2017"
-  },
-  {
-   "type": "text",
-   "say": "Follow, then put your phone away.",
-   "red": [
-    "away."
-   ]
+   "px": 840
   }
  ]
 }

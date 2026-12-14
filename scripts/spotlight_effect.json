@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "tunnel",
    "say": "You think everyone is watching you. They're not.",
    "red": [
     "watching"
@@ -14,51 +15,28 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "You walk into a room, and something about you feels embarrassing.",
-   "word": "EVERYONE SEES IT",
-   "pose": "walk",
-   "prop": "door",
-   "px": 820
+   "type": "eye",
+   "say": "You walk into a room, and you feel every eye on you.",
+   "word": "ALL EYES ON ME",
+   "title_at": "bottom"
   },
   {
-   "type": "stage",
-   "say": "So you spend the whole time thinking about it.",
-   "word": "OVERTHINKING",
-   "pose": "slump",
-   "prop": "clock",
-   "px": 760
-  },
-  {
-   "type": "crowd",
-   "say": "Researchers had students wear an embarrassing T-shirt into a room full of people.",
-   "word": "THE EXPERIMENT",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "an embarrassing shirt"
-  },
-  {
-   "type": "number",
-   "say": "The students guessed about half the room noticed.",
-   "value": "50%",
-   "unit": "THEIR GUESS",
-   "word": "ESTIMATE",
-   "red": false,
-   "fill": 0.5
-  },
-  {
-   "type": "number",
-   "say": "In reality, only about a quarter did.",
-   "value": "25%",
-   "unit": "REALITY",
-   "word": "ACTUALLY",
-   "red": true,
-   "fill": 0.25,
+   "type": "split",
+   "say": "Students wore an embarrassing T-shirt into a room. They guessed half the people noticed. Only about a quarter did.",
+   "word": "THE SHIRT",
+   "left": {
+    "title": "THEY GUESSED",
+    "value": "50%"
+   },
+   "right": {
+    "title": "ACTUALLY",
+    "value": "25%"
+   },
    "source": "Gilovich, Medvec & Savitsky, 2000"
   },
   {
    "type": "text",
-   "say": "It's called the spotlight effect. You feel like you're on stage. Everyone else is busy thinking about themselves.",
+   "say": "It's called the spotlight effect. Everyone else is too busy thinking about themselves.",
    "red": [
     "spotlight",
     "effect.",
@@ -68,19 +46,9 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So the next time you feel watched, remember: nobody is keeping score.",
-   "word": "NOBODY IS WATCHING",
-   "pose": "cheer",
-   "prop": "start",
-   "px": 540
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology that explains your life.",
-   "red": [
-    "psychology"
-   ]
+   "type": "particles",
+   "say": "So go ahead. Nobody is keeping score.",
+   "form": "FREE"
   }
  ]
 }

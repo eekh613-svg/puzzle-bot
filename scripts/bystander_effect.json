@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "ring",
    "say": "If you ever need help, don't count on a crowd.",
    "red": [
     "crowd."
@@ -14,37 +15,23 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "Someone falls on a busy street.",
-   "word": "EMERGENCY",
-   "pose": "slump",
-   "fx": 540
-  },
-  {
-   "type": "crowd",
-   "say": "Everyone sees it. And everyone waits for someone else to act.",
+   "type": "network",
+   "say": "Someone falls on a busy street. Everyone sees it, and everyone waits for someone else.",
    "word": "EVERYONE WAITS",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "someone else will help"
+   "spread": false
   },
   {
-   "type": "number",
-   "say": "In a classic experiment, people who thought they were alone helped eighty five percent of the time.",
-   "value": "85%",
-   "unit": "HELPED",
-   "word": "ALONE",
-   "red": false,
-   "fill": 0.85
-  },
-  {
-   "type": "number",
-   "say": "When they thought four others were there, only thirty one percent helped.",
-   "value": "31%",
-   "unit": "HELPED",
-   "word": "IN A GROUP",
-   "red": true,
-   "fill": 0.31,
+   "type": "split",
+   "say": "People who thought they were alone helped eighty five percent of the time. With four others around, thirty one percent.",
+   "word": "WHO HELPED",
+   "left": {
+    "title": "ALONE",
+    "value": "85%"
+   },
+   "right": {
+    "title": "IN A GROUP",
+    "value": "31%"
+   },
    "source": "Darley & Latan\u00e9, 1968"
   },
   {
@@ -60,17 +47,10 @@
   },
   {
    "type": "stage",
-   "say": "So if you need help, point at one person, and ask them directly.",
+   "say": "So if you need help, point at one person and ask them directly.",
    "word": "PICK ONE PERSON",
    "pose": "reach",
    "ghost": true
-  },
-  {
-   "type": "text",
-   "say": "Follow. Share this with someone who needs to know it.",
-   "red": [
-    "Share"
-   ]
   }
  ]
 }

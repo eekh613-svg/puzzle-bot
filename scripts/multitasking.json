@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "city",
    "say": "You're not good at multitasking. Nobody is.",
    "red": [
     "Nobody"
@@ -14,51 +15,29 @@
    "reverb": true
   },
   {
-   "type": "stage",
+   "type": "phone",
    "say": "Music on. Phone buzzing. Three tabs open.",
-   "word": "MULTITASKING",
-   "pose": "stand",
-   "prop": "phone",
-   "px": 760
+   "word": "ALL AT ONCE"
+  },
+  {
+   "type": "hourglass",
+   "say": "Heavy multitaskers were actually worse at ignoring distractions and switching tasks. Every switch costs you time.",
+   "word": "SWITCH COST",
+   "source": "Ophir, Nass & Wagner, 2009"
   },
   {
    "type": "text",
-   "say": "Stanford researchers compared heavy multitaskers with light ones.",
+   "say": "Your brain doesn't multitask. It just switches, over and over.",
    "red": [
-    "heavy"
-   ]
-  },
-  {
-   "type": "text",
-   "say": "The heavy multitaskers were actually worse at ignoring distractions and switching between tasks.",
-   "red": [
-    "worse"
-   ]
-  },
-  {
-   "type": "text",
-   "say": "Every switch costs your brain a little time and focus.",
-   "red": [
-    "switch"
+    "switches,"
    ],
    "voice": "af_heart",
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So do one thing at a time. Finish it. Then move on.",
-   "word": "ONE THING",
-   "pose": "walk",
-   "prop": "desk",
-   "px": 740,
-   "source": "Ophir, Nass & Wagner, 2009"
-  },
-  {
-   "type": "text",
-   "say": "Follow, then close a few tabs.",
-   "red": [
-    "tabs."
-   ]
+   "type": "particles",
+   "say": "So do one thing at a time.",
+   "form": "1 THING"
   }
  ]
 }

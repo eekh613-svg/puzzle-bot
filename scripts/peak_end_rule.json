@@ -6,6 +6,7 @@
  "scenes": [
   {
    "type": "intro",
+   "intro": "tunnel",
    "say": "Your brain only remembers two moments of everything.",
    "red": [
     "two"
@@ -14,41 +15,40 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "Think about your last vacation.",
-   "word": "VACATION",
-   "pose": "stand",
-   "prop": "bed",
-   "px": 760
-  },
-  {
-   "type": "text",
-   "say": "You don't remember every hour. You remember the best moment, and how it ended.",
-   "red": [
-    "best",
-    "ended."
-   ]
-  },
-  {
-   "type": "crowd",
-   "say": "In a study, people held their hand in cold water. One trial was short. The other lasted longer, but ended slightly warmer.",
+   "type": "thermo",
+   "say": "People held a hand in cold water. One trial was short. The other was longer, but ended slightly warmer.",
    "word": "COLD WATER",
-   "red_n": 0,
-   "red_at": 1.2,
-   "sub": "short vs long"
+   "from": 0.25,
+   "to": 0.4
+  },
+  {
+   "type": "curve",
+   "say": "Most chose to repeat the longer one, because it ended better.",
+   "word": "THE MEMORY",
+   "points": [
+    0.3,
+    0.6,
+    0.9,
+    0.6,
+    0.35
+   ],
+   "marks": [
+    [
+     0.45,
+     "the peak"
+    ],
+    [
+     0.97,
+     "the end"
+    ]
+   ],
+   "xlabel": "time",
+   "ylabel": "intensity",
+   "source": "Kahneman et al., 1993"
   },
   {
    "type": "text",
-   "say": "Most people chose to repeat the longer one. Because it ended better.",
-   "red": [
-    "longer",
-    "ended",
-    "better."
-   ]
-  },
-  {
-   "type": "text",
-   "say": "It's called the peak end rule. Your memory is a highlight reel, not a recording.",
+   "say": "It's called the peak end rule. Your memory is a highlight reel.",
    "red": [
     "peak",
     "end",
@@ -59,20 +59,9 @@
    "reverb": true
   },
   {
-   "type": "stage",
-   "say": "So end every day, every date, every project, on a high note.",
-   "word": "END STRONG",
-   "pose": "cheer",
-   "prop": "start",
-   "px": 640,
-   "source": "Kahneman et al., 1993"
-  },
-  {
-   "type": "text",
-   "say": "Follow for more psychology about your memory.",
-   "red": [
-    "memory."
-   ]
+   "type": "particles",
+   "say": "So end every day on a high note.",
+   "form": "END HIGH"
   }
  ]
 }
