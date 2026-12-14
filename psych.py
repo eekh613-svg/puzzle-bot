@@ -46,8 +46,64 @@ DUST = [(rng_bg.uniform(0, W), rng_bg.uniform(0, H), rng_bg.uniform(1, 3), rng_b
         for _ in range(70)]
 
 
+THEMES = [
+    dict(name="crimson", acc=(255, 45, 85), bg=(8, 8, 11), glow=None, style="spot", font="Montserrat-ExtraBold.ttf",
+         room=dict(sky=(6, 14, 34), floor_hi=(170, 205, 240), floor_lo=(70, 120, 190), wall=(40, 200, 255), orb=(255, 45, 85))),
+    dict(name="cyan", acc=(40, 225, 255), bg=(4, 10, 16), glow=(0, 90, 120), style="grid", font="ArchivoBlack-Regular.ttf",
+         room=dict(sky=(4, 8, 14), floor_hi=(40, 60, 80), floor_lo=(10, 20, 30), wall=(40, 225, 255), orb=(40, 225, 255))),
+    dict(name="violet", acc=(170, 110, 255), bg=(10, 6, 18), glow=(70, 30, 130), style="aurora", font="Montserrat-ExtraBold.ttf",
+         room=dict(sky=(14, 6, 30), floor_hi=(200, 170, 255), floor_lo=(90, 60, 170), wall=(190, 120, 255), orb=(255, 120, 220))),
+    dict(name="lime", acc=(170, 255, 60), bg=(6, 9, 6), glow=(40, 80, 20), style="stars", font="Anton-Regular.ttf",
+         room=dict(sky=(5, 10, 6), floor_hi=(60, 80, 60), floor_lo=(15, 25, 15), wall=(170, 255, 60), orb=(170, 255, 60))),
+    dict(name="gold", acc=(255, 205, 70), bg=(10, 8, 4), glow=(90, 60, 10), style="spot", font="Anton-Regular.ttf",
+         room=dict(sky=(14, 10, 4), floor_hi=(235, 215, 170), floor_lo=(140, 110, 60), wall=(255, 205, 70), orb=(255, 240, 180))),
+    dict(name="ice", acc=(120, 180, 255), bg=(6, 8, 14), glow=(20, 50, 110), style="aurora", font="ArchivoBlack-Regular.ttf",
+         room=dict(sky=(8, 12, 24), floor_hi=(225, 235, 250), floor_lo=(120, 150, 200), wall=(150, 200, 255), orb=(120, 180, 255))),
+    dict(name="rose", acc=(255, 90, 160), bg=(12, 6, 10), glow=(110, 20, 60), style="grid", font="Montserrat-ExtraBold.ttf",
+         room=dict(sky=(20, 6, 16), floor_hi=(250, 200, 225), floor_lo=(160, 80, 130), wall=(255, 90, 160), orb=(255, 90, 160))),
+]
+THEME = THEMES[0]
+
+
+def apply_theme(seed):
+    global THEME, RED, BG, XB
+    THEME = random.Random(seed * 31 + 7).choice(THEMES)
+    RED = skia.Color(*THEME["acc"]); BG = skia.Color(*THEME["bg"])
+    XB = TF(THEME["font"])
+    intro3d.PAL.update(THEME["room"])
+    return THEME["name"]
+
+
 def background(c, g, spot=True, tint=None):
     c.drawColor(BG)
+    st = THEME["style"]
+    if THEME.get("glow"):
+        gp = skia.Paint()
+        gx = W / 2 + math.sin(g * 0.3) * 250
+        gp.setShader(skia.GradientShader.MakeRadial(skia.Point(gx, 700), 1100, [skia.Color(*THEME["glow"], 110), skia.Color(0, 0, 0, 0)]))
+        c.drawRect(skia.Rect.MakeWH(W, H), gp)
+    if st == "grid":
+        gp = skia.Paint(Color=skia.Color(*THEME["acc"], 45), Style=skia.Paint.kStroke_Style, StrokeWidth=2, AntiAlias=True)
+        hz = 1150
+        for k in range(-12, 13):
+            c.drawLine(W / 2 + k * 40, hz, W / 2 + k * 260, H, gp)
+        for k in range(14):
+            y = hz + (H - hz) * ((k + (g * 0.6) % 1) / 14) ** 2
+            c.drawLine(0, y, W, y, gp)
+        spot = False
+    elif st == "aurora":
+        for k in range(3):
+            ap = skia.Paint(AntiAlias=True)
+            cy = 400 + k * 260 + math.sin(g * 0.5 + k) * 80
+            ap.setShader(skia.GradientShader.MakeRadial(skia.Point(W / 2 + math.cos(g * 0.4 + k * 2) * 300, cy), 520,
+                         [skia.Color(*THEME["acc"], 38), skia.Color(0, 0, 0, 0)]))
+            c.drawRect(skia.Rect.MakeWH(W, H), ap)
+    elif st == "stars":
+        rr = random.Random(5)
+        for k in range(140):
+            x, y = rr.uniform(0, W), rr.uniform(0, H)
+            tw = 0.5 + 0.5 * math.sin(g * rr.uniform(1, 4) + k)
+            c.drawCircle(x, y, rr.uniform(0.8, 2.4), skia.Paint(Color=skia.Color(255, 255, 255, int(40 + 150 * tw)), AntiAlias=True))
     if tint is not None:
         p = skia.Paint()
         p.setShader(skia.GradientShader.MakeRadial(skia.Point(W / 2, 1150), 900, [tint, skia.Color(0, 0, 0, 0)]))
@@ -65,7 +121,7 @@ def background(c, g, spot=True, tint=None):
         c.save(); c.scale(1, 0.18); c.drawCircle(W / 2, FLOOR / 0.18, 420, pool); c.restore()
     for i, (x, y, r, sp, ph) in enumerate(DUST):
         yy = (y - g * sp * 2.2) % H
-        col = skia.Color(255, 45, 85, 90) if i % 5 == 0 else skia.Color(255, 255, 255, 55)
+        col = skia.Color(*THEME["acc"], 90) if i % 5 == 0 else skia.Color(255, 255, 255, 55)
         c.drawCircle(x + math.sin(g * 0.8 + ph) * 22, yy, r * (1.4 if i % 5 == 0 else 1), skia.Paint(Color=col, **AA))
 
 
@@ -149,7 +205,7 @@ def prop(c, kind, x, t, a=1.0, label=None):
                      c.drawLine(x, cy, x + math.sin(ang / 12) * 55, cy - math.cos(ang / 12) * 55, p)), RED, 6)
     elif kind == "phone":
         L(lambda p: c.drawRoundRect(skia.Rect.MakeLTRB(x - 55, 760, x + 55, 960), 18, 18, p))
-        glowp = skia.Paint(Color=skia.Color(255, 45, 85, int(90 + 60 * math.sin(t * 6))), **AA)
+        glowp = skia.Paint(Color=skia.Color(*THEME['acc'], int(90 + 60 * math.sin(t * 6))), **AA)
         glowp.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 14)); glowp.setAlphaf(a * glowp.getAlphaf())
         c.drawRoundRect(skia.Rect.MakeLTRB(x - 40, 780, x + 40, 940), 10, 10, glowp)
     elif kind == "calendar":
@@ -310,7 +366,7 @@ def scene_crowd(c, sc, l, g):
 
 
 def scene_number(c, sc, l, g):
-    tint = skia.Color(120, 10, 35, 110) if sc.get("red") else None
+    tint = skia.Color(*[int(v * 0.5) for v in THEME['acc']], 110) if sc.get("red") else None
     background(c, g, spot=False, tint=tint)
     cx, cy, R = W / 2, 1060, 300
     prog = ease(l / 1.2)
@@ -323,7 +379,7 @@ def scene_number(c, sc, l, g):
     for k in range(10):
         a = g * 1.4 + k * 0.628
         c.drawCircle(cx + math.cos(a) * (R + 60), cy + math.sin(a) * (R + 60), 4 + 2 * math.sin(g * 4 + k),
-                     skia.Paint(Color=skia.Color(255, 45, 85, 150), **AA))
+                     skia.Paint(Color=skia.Color(*THEME['acc'], 150), **AA))
     val = sc["value"]
     shown = val if isinstance(val, str) else f"{int(round(val * prog)):,}"
     txt(c, shown, cx, cy + 75, 210 if len(shown) <= 3 else 160, WHITE, clamp(l / 0.2), center=True, glow=14)
@@ -458,6 +514,7 @@ def mix(path, script, end):
 def main():
     script = json.load(open(sys.argv[1])); out = sys.argv[2]
     script["_seed"] = int(os.environ.get("SEED", "0") or 0)
+    print("theme:", apply_theme(script["_seed"]))
     end = build(script)
     wav = out + ".wav"; mix(wav, script, end)
     surf = skia.Surface(W, H); c = surf.getCanvas()

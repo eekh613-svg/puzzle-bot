@@ -5,6 +5,9 @@ import numpy as np
 import skia
 
 W, H = 1080, 1920
+# palette set per video by psych.apply_theme
+PAL = dict(sky=(6, 14, 34), floor_hi=(170, 205, 240), floor_lo=(70, 120, 190), wall=(40, 200, 255), orb=(255, 45, 85))
+C3 = lambda k, a=255: skia.Color(*PAL[k], a)
 AA = dict(AntiAlias=True)
 
 
@@ -56,11 +59,11 @@ ROOM = 9.0
 
 
 def room(c, cam):
-    c.drawColor(skia.Color(6, 14, 34))
+    c.drawColor(C3('sky'))
     # floor
     fp = skia.Paint(**AA)
     fp.setShader(skia.GradientShader.MakeRadial(skia.Point(*cam.proj(cam.view([[0, 0, 0]]))[0][0]), 1400,
-                 [skia.Color(170, 205, 240), skia.Color(70, 120, 190)]))
+                 [C3('floor_hi'), C3('floor_lo')]))
     for i in range(-6, 6):
         for j in range(-6, 6):
             x0, z0 = i * 1.5, j * 1.5
@@ -70,7 +73,7 @@ def room(c, cam):
         seg_lines(c, cam, [i * 0.75 * 2, 0, -ROOM], [i * 0.75 * 2, 0, ROOM], gl, 40)
         seg_lines(c, cam, [-ROOM, 0, i * 1.5], [ROOM, 0, i * 1.5], gl, 40)
     # walls: dark with cyan grid
-    wl = skia.Paint(Color=skia.Color(40, 200, 255, 140), Style=skia.Paint.kStroke_Style, StrokeWidth=2, **AA)
+    wl = skia.Paint(Color=C3('wall', 140), Style=skia.Paint.kStroke_Style, StrokeWidth=2, **AA)
     for k in range(0, 9):
         y = k * 0.75
         for (a, b) in [([-ROOM, y, -ROOM], [ROOM, y, -ROOM]), ([-ROOM, y, -ROOM], [-ROOM, y, ROOM]),
@@ -110,7 +113,7 @@ def ring(c, cam, t, orb=True, broken=0.0):
         if v[0, 2] > 0.2:
             (x, y), z = cam.proj(v)[0][0], cam.proj(v)[1][0]
             r = 0.13 * cam.k / z
-            g = skia.Paint(Color=skia.Color(255, 45, 85), **AA)
+            g = skia.Paint(Color=C3('orb'), **AA)
             g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.9))
             c.drawCircle(x, y, r * 2.2, g)
             c.drawCircle(x, y, r, skia.Paint(Color=skia.Color(255, 220, 230), **AA))
@@ -170,7 +173,7 @@ def vortex(c, l):
     c.drawCircle(cx, cy, 150 * zoom, core)
     # orb streak flying into it
     sx = cx + 520 * (1 - l) ** 2; sy = cy - 60 * (1 - l)
-    g = skia.Paint(Color=skia.Color(255, 45, 85), **AA); g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22))
+    g = skia.Paint(Color=C3('orb'), **AA); g.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22))
     c.drawCircle(sx, sy, 40 * (1 - l * 0.6), g)
 
 
