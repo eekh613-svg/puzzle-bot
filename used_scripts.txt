@@ -4,3 +4,4 @@ endowment_effect
 bystander_effect
 mere_exposure
 five_to_one
+lottery_happiness
