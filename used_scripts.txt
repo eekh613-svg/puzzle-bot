@@ -5,3 +5,4 @@ bystander_effect
 mere_exposure
 five_to_one
 lottery_happiness
+halo_effect
