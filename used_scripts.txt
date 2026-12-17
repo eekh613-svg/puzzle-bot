@@ -8,3 +8,4 @@ lottery_happiness
 halo_effect
 multitasking
 doorway_effect
+pratfall_effect
