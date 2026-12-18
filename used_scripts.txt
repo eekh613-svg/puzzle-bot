@@ -9,3 +9,4 @@ halo_effect
 multitasking
 doorway_effect
 pratfall_effect
+planning_fallacy
